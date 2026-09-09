@@ -10,12 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalendarioRouteImport } from './routes/calendario'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as NotasRouteImport } from './routes/notas'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
+import { Route as MateriaIdRouteImport } from './routes/materia.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarioRoute = CalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -23,40 +31,81 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotasRoute = NotasRouteImport.update({
+  id: '/notas',
+  path: '/notas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
   id: '/redefinir-senha',
   path: '/redefinir-senha',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MateriaIdRoute = MateriaIdRouteImport.update({
+  id: '/materia/$id',
+  path: '/materia/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calendario': typeof CalendarioRoute
   '/dashboard': typeof DashboardRoute
+  '/notas': typeof NotasRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/materia/$id': typeof MateriaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calendario': typeof CalendarioRoute
   '/dashboard': typeof DashboardRoute
+  '/notas': typeof NotasRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/materia/$id': typeof MateriaIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calendario': typeof CalendarioRoute
   '/dashboard': typeof DashboardRoute
+  '/notas': typeof NotasRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/materia/$id': typeof MateriaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/redefinir-senha'
+  fullPaths:
+    | '/'
+    | '/calendario'
+    | '/dashboard'
+    | '/notas'
+    | '/redefinir-senha'
+    | '/materia/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/redefinir-senha'
-  id: '__root__' | '/' | '/dashboard' | '/redefinir-senha'
+  to:
+    | '/'
+    | '/calendario'
+    | '/dashboard'
+    | '/notas'
+    | '/redefinir-senha'
+    | '/materia/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/calendario'
+    | '/dashboard'
+    | '/notas'
+    | '/redefinir-senha'
+    | '/materia/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalendarioRoute: typeof CalendarioRoute
   DashboardRoute: typeof DashboardRoute
+  NotasRoute: typeof NotasRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
+  MateriaIdRoute: typeof MateriaIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,11 +117,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendario': {
+      id: '/calendario'
+      path: '/calendario'
+      fullPath: '/calendario'
+      preLoaderRoute: typeof CalendarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notas': {
+      id: '/notas'
+      path: '/notas'
+      fullPath: '/notas'
+      preLoaderRoute: typeof NotasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/redefinir-senha': {
@@ -82,13 +145,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RedefinirSenhaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/materia/$id': {
+      id: '/materia/$id'
+      path: '/materia/$id'
+      fullPath: '/materia/$id'
+      preLoaderRoute: typeof MateriaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalendarioRoute: CalendarioRoute,
   DashboardRoute: DashboardRoute,
+  NotasRoute: NotasRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
+  MateriaIdRoute: MateriaIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
